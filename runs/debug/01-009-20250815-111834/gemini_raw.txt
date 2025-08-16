@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "book_id": "BOOK 1",
+    "unit_label": "UNIT 1",
+    "page_number": "9"
+  },
+  "sections": [
+    {
+      "title": "Word Bank",
+      "subtitle": "",
+      "regions": [
+        {
+          "type": "grid",
+          "columns": 2,
+          "rows": [
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Red meat"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Cold water"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Cheese pizza"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Apple juice"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Tomato salad"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Sweet wine"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Chocolate cake"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "A bottle of beer"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Rice and beans"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "A cup of coffee"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Hot French fries"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "A glass of soda"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "",
+    "slogan": "",
+    "book_info": "BOOK 1",
+    "page_no": "9"
+  }
+}

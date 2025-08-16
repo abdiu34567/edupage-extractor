@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.jobs/
+jobs/
+.env
+*.log
+*.png
+*.json

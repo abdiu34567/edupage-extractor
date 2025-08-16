@@ -1,0 +1,20 @@
+# Core
+numpy>=1.24
+opencv-python>=4.7
+pillow>=10.0
+
+# OCR
+paddleocr>=2.7
+
+# ML utils
+scikit-learn>=1.3
+
+# Google GenAI (matches your import style: from google import genai)
+google-genai>=0.2.0
+
+# CLI ergonomics (optional but handy)
+python-dotenv>=1.0.0
+
+# FastAPI
+fastapi 
+uvicorn

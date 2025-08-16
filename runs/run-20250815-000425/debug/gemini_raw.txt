@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "book_id": "BOOK 1",
+    "unit_label": "UNIT 1",
+    "page_number": "11"
+  },
+  "sections": [
+    {
+      "title": "STRAIGHT TO THE POINT",
+      "subtitle": "Simple Present",
+      "regions": [
+        {
+          "type": "grid",
+          "columns": 2,
+          "rows": [
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I drink cold water."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "You eat rice and meat."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I don't drink cold water."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "You don't eat rice and meat."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I drink a cup of coffee. And you?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I eat chocolate and cake. And you?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I drink a cup of coffee too."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I eat chocolate and cake too."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I drink"
+                    },
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    },
+                    {
+                      "kind": "text",
+                      "text": ". And you?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I eat"
+                    },
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    },
+                    {
+                      "kind": "text",
+                      "text": ". And you?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "EASY TO UNDERSTAND",
+      "subtitle": "",
+      "regions": [
+        {
+          "type": "grid",
+          "columns": 2,
+          "rows": [
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Hello. / Hi."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "Bye. / See you."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "How are you?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "text",
+                      "text": "I'm great, and you?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "spans": [
+                    {
+                      "kind": "blank",
+                      "text": "BLANK_LINE"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "KNN",
+    "slogan": "The world is here.",
+    "book_info": "BOOK 1",
+    "page_no": "11"
+  }
+}

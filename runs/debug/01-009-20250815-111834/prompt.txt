@@ -1,0 +1,60 @@
+
+You are given OCR atoms from a textbook page: columns of line texts in reading order.
+Normalize them into EduPageJSON v2 per the response schema.
+
+Populate:
+- meta.book_id: bottom or footer label (e.g., "BOOK 1").
+- meta.unit_label: merge split unit tokens near the top (e.g., "UN"+"IT"+"1" → "UNIT 1").
+- meta.page_number: printed page number.
+
+Sections:
+- Identify major headers as sections (e.g., "STRAIGHT TO THE POINT", "EASY TO UNDERSTAND").
+- subtitle: a smaller heading immediately under a title, otherwise "".
+- Each section uses one region of type "grid" with `columns` = number of content columns.
+
+Rowing rules (critical):
+- **Do NOT pair content across columns into the same row.** A row represents content from **one column only**.
+  If the page has two columns, emit **two separate rows** (each with a single cell) instead of one row with two cells.
+- If a sentence shows a **standalone underline below it** (a blank line visually on the next line), represent that underline as a **separate following row** with one cell and one span:
+  [{"kind":"blank","text":"BLANK_LINE"}].
+- Only use an inline blank (text + blank + optional trailing text **in the same cell**) when the blank is **inside the sentence line** itself (e.g., “I ____ tea.”).
+  Do **not** put a standalone underline into the same row as its prompt text.
+
+Footer:
+- Fill logo_text if present (e.g., "KNN"), slogan if present, book_info (e.g., "BOOK 1") and page_no.
+
+Structure rules:
+- A cell has at least one span; never output empty arrays.
+- Rows do not have to be rectangular; omit cells for columns that have no content for that row.
+- Only output {"kind":"blank","text":"BLANK_LINE"} when the page shows a blank.
+
+Critical:
+* Use atoms.title_candidates to choose titles/subtitles; prefer exact matches.
+* Never drop a section title; if body exists but title is uncertain, choose the nearest candidate.
+* If atoms.row_hint is present and the content is a numbered worksheet, create EXACTLY atoms.row_hint rows of
+  [{"kind":"text","text":"<n>."},{"kind":"blank","text":"BLANK_LINE"}] and no extra rows.
+
+Good vs Bad examples:
+
+GOOD (separate rows per column)
+  "rows": [
+    {"cells":[{"spans":[{"kind":"text","text":"Q left col"}]}]},
+    {"cells":[{"spans":[{"kind":"text","text":"Q right col"}]}]}
+  ]
+
+BAD (paired across columns)  ← avoid
+  "rows": [
+    {"cells":[
+      {"spans":[{"kind":"text","text":"Q left col"}]},
+      {"spans":[{"kind":"text","text":"Q right col"}]}
+    ]}
+  ]
+
+GOOD (standalone underline on next row)
+  {"cells":[{"spans":[{"kind":"text","text":"What do you sell?"}]}]},
+  {"cells":[{"spans":[{"kind":"blank","text":"BLANK_LINE"}]}]}
+
+BAD (putting standalone underline in same row)  ← avoid
+  {"cells":[{"spans":[{"kind":"text","text":"What do you sell?"},{"kind":"blank","text":"BLANK_LINE"}]}]}
+
+Return ONLY JSON matching the response schema.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EduPage Viewer</title>
+    <link rel="stylesheet" href="./static/app.css" />
+  </head>
+  <body>
+    <header>
+      <h1>EduPage — Image + JSON</h1>
+      <div id="status">idle</div>
+    </header>
+
+    <main>
+      <!-- List -->
+      <aside>
+        <div class="side-head"><strong>Pages</strong></div>
+        <ul id="list"></ul>
+      </aside>
+
+      <!-- Image -->
+      <section class="pane">
+        <div class="toolbar">
+          <label
+            >Zoom:
+            <input id="zoom" type="range" min="25" max="300" value="100" />
+            <span id="zoomVal">100%</span>
+          </label>
+          <button id="fit">Fit width</button>
+          <button id="reload">Reload JSON</button>
+        </div>
+        <div class="img-wrap">
+          <img id="pageImg" alt="page" />
+        </div>
+        <div class="footerbar" id="imgInfo">—</div>
+      </section>
+
+      <!-- Render / JSON -->
+      <section class="pane">
+        <div class="toolbar">
+          <div class="tabs">
+            <div id="tabRender" class="tab active">Render</div>
+            <div id="tabJson" class="tab">JSON</div>
+          </div>
+          <div class="toolbar-right">
+            <button id="pretty">Pretty</button>
+            <button id="findBlanks">Find blanks</button>
+            <button id="save" class="good">Save (Ctrl/Cmd+S)</button>
+          </div>
+        </div>
+
+        <div class="right-body">
+          <div id="renderView" class="view active">
+            <div id="renderRoot" class="render-root"></div>
+          </div>
+          <div id="jsonView" class="view">
+            <textarea id="editor" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="footerbar" id="jsonInfo">—</div>
+      </section>
+    </main>
+
+    <script src="static/app.js"></script>
+  </body>
+</html>
