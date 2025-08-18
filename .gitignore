@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
 .jobs/
-jobs/
+runs/debug
+runs/images
+runs/json
+examples
 .env
 *.log
 *.png

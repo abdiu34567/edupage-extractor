@@ -192,32 +192,60 @@ textarea {
 .row {
   display: contents;
 } /* each cell occupies a grid column */
+/* cells flow like normal text so blanks stay inline with words */
 .cell {
+  position: relative;
   border: 1px dashed #253049;
   border-radius: 8px;
-  padding: 8px;
+  padding: 10px 110px 10px 10px; /* Increased right padding for buttons */
   min-height: 42px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 6px;
   background: #101522;
+  transition: background-color 0.2s, border-color 0.2s;
 }
-.span-text {
-  white-space: pre-wrap;
+
+/* spans inline */
+.span-text,
+.span-blank {
+  display: inline;
+  margin-right: 6px;
 }
 .span-blank {
-  display: inline-block;
+  display: inline-block; /* Add this line */
   min-width: 90px;
   border-bottom: 2px solid #3b445c;
   height: 1.1em;
   transform: translateY(2px);
 }
+
 .cell-actions {
-  margin-left: auto;
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
   display: flex;
   gap: 6px;
+  opacity: 0.9;
 }
+
+/* icon-only buttons */
+.icon-btn {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 8px;
+  background: #1a2030;
+  color: #dfe3ea;
+  border: 1px solid #2a3246;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  border-color: #3a445e;
+}
+
 .ghost {
   opacity: 0.65;
 }
@@ -229,4 +257,24 @@ textarea {
 .good {
   background: #153524;
   border-color: #2a5b44;
+}
+
+/* Drag and Drop Styles */
+.cell[draggable="true"] {
+  cursor: grab;
+}
+.cell[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+/* Visual feedback for the item being dragged */
+.cell.dragging {
+  opacity: 0.4;
+  border-style: solid;
+}
+
+/* Visual feedback for a valid drop target */
+.cell.drag-over {
+  background: #172330;
+  border: 1px solid var(--accent);
 }

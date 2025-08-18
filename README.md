@@ -1,52 +1,98 @@
-## **📄 README Update**
+# Edupage Extractor
 
-### 🛠 Installation (Development Mode)
+Extract structured JSON from textbook page scans using OCR (PaddleOCR) + Gemini models.
+Supports multi-key Gemini API pools with cooldowns for free-tier accounts.
 
-Before running any scripts, you need to install this project in **editable mode** so Python can find the `edupage_extractor` package without path hacks.
+---
 
-From the repository root:
+## 🚀 Setup
+
+Clone and install dependencies:
 
 ```bash
-# Install dependencies (if needed)
+git clone https://github.com/yourname/edupage-extractor.git
+cd edupage-extractor
 pip install -r requirements.txt
-
-# Install in editable mode
-pip install -e .
 ```
 
-This will make the `edupage_extractor` package available system-wide in your Python environment while still letting you edit the source code without reinstalling.
+Make sure you have **Python 3.10+**.
 
 ---
 
-### 🚀 Running the Extractor
+## 🔑 Environment Variables
 
-Example usage:
+Copy `.env.example` → `.env` and set:
+
+```ini
+# Either a single key:
+GEMINI_API_KEY=your_key_here
+
+# Or multiple keys (comma-separated):
+GEMINI_API_KEYS=key1,key2,key3,key4
+
+# Optional overrides
+PER_KEY_COOLDOWN=60       # seconds before reusing the same key
+CYCLE_PAUSE_SECS=300      # pause after cycling through all keys (default 5 min)
+SLEEP_BETWEEN_IMAGES=2    # extra pause between individual images (helps CPU/GPU thermals)
+```
+
+---
+
+## 🖼️ Batch Processing
+
+Run against images in `examples/`:
 
 ```bash
-python -m scripts.run_extractor --image examples/03-023.jpg --out runs --debug-level INFO
-
-python -m scripts.run_batch --images "examples\*.jpg" --out runs --debug-level INFO
-
-# run fast api server
-python -m uvicorn server.app:app --reload --port 8000
+python -m scripts.run_batch --images "examples/*.jpg" --out runs
 ```
 
-**Arguments:**
+Options:
 
-- `--image` → Path to the image file you want to process
-- `--out` → Output directory
-- `--debug-level` → Logging level (`INFO`, `DEBUG`, etc.)
+- `--images` glob pattern(s) of input images
+- `--dir` directory containing `.jpg/.jpeg/.png` files
+- `--out` output directory (JSON + debug artifacts)
+- `--debug-level` logging verbosity (`DEBUG`, `INFO`, …)
+- `--per-key-cooldown` override per-key cooldown (sec)
+- `--cycle-pause-secs` override pause after cycling keys
+- `--sleep-between` add pause between requests
+
+Example with custom timings:
+
+```bash
+python -m scripts.run_batch \
+  --images "examples/*.jpg" \
+  --out runs \
+  --per-key-cooldown 60 \
+  --cycle-pause-secs 300 \
+  --sleep-between 2
+```
 
 ---
 
-### 🔑 Environment Variables
+## ⚙️ How It Works
 
-The extractor requires an API key for Gemini.
+1. **OCR layer** – PaddleOCR extracts raw text lines.
+2. **LLM normalization** – Gemini converts lines + image into structured JSON.
+3. **Fallbacks** – When OCR is sparse, `_header_fallback_with_gemini` queries Gemini for headings and metadata.
+4. **Key pool** – Multiple API keys rotate in sequence with cooldowns, respecting free-tier rate limits.
 
-Create a `.env` file in the project root:
+---
 
-```env
-GEMINI_API_KEY=your_api_key_here
-```
+## 📦 Requirements
 
-The extractor will automatically load this `.env` file when running.
+See [`requirements.txt`](requirements.txt):
+
+- Core: `numpy`, `opencv-python`, `pillow`
+- OCR: `paddleocr`, `paddlepaddle` (or `paddlepaddle-gpu`)
+- ML: `scikit-learn`
+- LLM: `google-genai`
+- API server (optional): `fastapi`, `uvicorn`
+
+---
+
+## ⚠️ Notes & Gotchas
+
+- **Thermals**: On laptops/CPUs without throttling, add `--sleep-between 2` or set `SLEEP_BETWEEN_IMAGES=2` in `.env`.
+- **OCR install**: If you hit `ValueError: Unknown argument: use_gpu`, upgrade to `paddleocr>=2.7` and `paddlepaddle>=2.6`.
+- **Key pool**: Works with either a single API key or multiple keys.
+- **GPU OCR**: Install `paddlepaddle-gpu` matching your CUDA version.
