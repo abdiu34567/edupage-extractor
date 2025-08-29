@@ -1,6 +1,5 @@
 __pycache__/
 *.pyc
-.jobs/
 # runs/debug
 # runs/images
 # runs/json
@@ -8,4 +7,4 @@ examples
 .env
 *.log
 *.png
-*.json
+# *.json

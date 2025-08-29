@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "book_id": "TEENS 01 EARTH",
+    "unit_label": "01",
+    "page_number": "7",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "1. How about creating some questions with the words below and answering them?",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "A) Cake",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "B) Bread",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "C) Juice",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "D) Smoothie",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "E) For breakfast",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. Complete these sentences:",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "panel",
+              "column": 0,
+              "rows": [
+                [
+                  "Don't - And - To drink - With - A glass of -"
+                ],
+                [
+                  "For breakfast - To eat - Do - Cake - A cup of"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "A) I drink coffee ____________ milk for breakfast.",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "B) ____________ you eat bread ____________ butter?",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "C) I ____________ juice, but I ____________ drink tea.",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "D) I don't eat eggs ____________.",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "E) I drink ____________ water.",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "F) You eat ____________ and drink ____________ milk.",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "G) Do you ____________ cookies?",
+              "answers": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "KNN IDIOMAS",
+    "slogan": "",
+    "book_info": "TEENS 01 EARTH",
+    "page_no": "7"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "book_id": "KEEP TALKING 2",
+    "unit_label": "UNIT 01",
+    "page_number": "9",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "The past perfect",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "column": 0,
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "We mostly use this structure when talking about different actions that took place in the past, in chronological order. The past perfect will always refer to the action that happened first and the following action is going to take the simple past tense. The past perfect tense is great for telling stories with more accuracy, making sure listeners understand the order of past events. Here's what you need:"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "panel",
+              "column": 0,
+              "rows": [
+                [
+                  "HAD + PAST PARTICIPLE"
+                ],
+                [
+                  "HADN'T + PAST PARTICIPLE"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "header",
+              "column": 0,
+              "text": "Here are some examples:"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "list",
+              "column": 0,
+              "items": [
+                "When the police arrived at the store, the thief had already escaped.",
+                "Hadn't she already graduated from college by the time her son was born?",
+                "Hope denied she was the one who had broken my car, instead of just telling me.",
+                "Had the hotel provided everything those celebrities demanded?"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "KNN",
+    "slogan": "The world is here.",
+    "book_info": "KEEP TALKING 2",
+    "page_no": "9"
+  }
+}

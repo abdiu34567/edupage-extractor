@@ -1,0 +1,368 @@
+{
+  "meta": {
+    "book_id": "tweens 2",
+    "unit_label": "unit 01",
+    "page_number": "159",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "1. Let's find the words.",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "choice",
+              "column": 0,
+              "label": "",
+              "text": "watermelon",
+              "options": []
+            },
+            {
+              "type": "choice",
+              "column": 1,
+              "label": "",
+              "text": "dessert",
+              "options": []
+            },
+            {
+              "type": "choice",
+              "column": 2,
+              "label": "",
+              "text": "make",
+              "options": []
+            },
+            {
+              "type": "choice",
+              "column": 3,
+              "label": "",
+              "text": "delicious",
+              "options": []
+            },
+            {
+              "type": "choice",
+              "column": 4,
+              "label": "",
+              "text": "sister",
+              "options": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "choice",
+              "column": 0,
+              "label": "",
+              "text": "breakfast",
+              "options": []
+            },
+            {
+              "type": "choice",
+              "column": 1,
+              "label": "",
+              "text": "bananas",
+              "options": []
+            },
+            {
+              "type": "choice",
+              "column": 2,
+              "label": "",
+              "text": "knows",
+              "options": []
+            },
+            {
+              "type": "choice",
+              "column": 3,
+              "label": "",
+              "text": "forty",
+              "options": []
+            },
+            {
+              "type": "choice",
+              "column": 4,
+              "label": "",
+              "text": "orange",
+              "options": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "word_group",
+              "column": 0,
+              "rows": [
+                [
+                  "G",
+                  "T",
+                  "R",
+                  "B",
+                  "R",
+                  "V",
+                  "H",
+                  "U",
+                  "P",
+                  "O",
+                  "A",
+                  "F",
+                  "O",
+                  "P",
+                  "V"
+                ],
+                [
+                  "E",
+                  "D",
+                  "E",
+                  "L",
+                  "I",
+                  "C",
+                  "I",
+                  "O",
+                  "U",
+                  "S",
+                  "E",
+                  "G",
+                  "I",
+                  "W",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B",
+                  "B",
+                  "N",
+                  "E",
+                  "D",
+                  "R",
+                  "O",
+                  "Y",
+                  "E",
+                  "A",
+                  "T",
+                  "Y",
+                  "U",
+                  "R"
+                ],
+                [
+                  "D",
+                  "C",
+                  "R",
+                  "M",
+                  "W",
+                  "A",
+                  "T",
+                  "E",
+                  "R",
+                  "M",
+                  "E",
+                  "L",
+                  "O",
+                  "N",
+                  "E"
+                ],
+                [
+                  "W",
+                  "E",
+                  "E",
+                  "O",
+                  "P",
+                  "A",
+                  "G",
+                  "B",
+                  "I",
+                  "A",
+                  "E",
+                  "H",
+                  "G",
+                  "V",
+                  "A"
+                ],
+                [
+                  "X",
+                  "V",
+                  "W",
+                  "K",
+                  "D",
+                  "R",
+                  "I",
+                  "N",
+                  "K",
+                  "K",
+                  "J",
+                  "U",
+                  "S",
+                  "S",
+                  "K"
+                ],
+                [
+                  "O",
+                  "R",
+                  "A",
+                  "N",
+                  "G",
+                  "E",
+                  "E",
+                  "U",
+                  "O",
+                  "E",
+                  "W",
+                  "X",
+                  "I",
+                  "N",
+                  "F"
+                ],
+                [
+                  "L",
+                  "Y",
+                  "I",
+                  "O",
+                  "W",
+                  "F",
+                  "S",
+                  "J",
+                  "P",
+                  "R",
+                  "G",
+                  "V",
+                  "S",
+                  "M",
+                  "A"
+                ],
+                [
+                  "H",
+                  "G",
+                  "D",
+                  "W",
+                  "H",
+                  "B",
+                  "V",
+                  "S",
+                  "Q",
+                  "F",
+                  "O",
+                  "R",
+                  "T",
+                  "Y",
+                  "S"
+                ],
+                [
+                  "K",
+                  "D",
+                  "E",
+                  "S",
+                  "I",
+                  "C",
+                  "I",
+                  "A",
+                  "E",
+                  "I",
+                  "U",
+                  "J",
+                  "E",
+                  "V",
+                  "T"
+                ],
+                [
+                  "I",
+                  "M",
+                  "C",
+                  "R",
+                  "B",
+                  "I",
+                  "E",
+                  "B",
+                  "G",
+                  "R",
+                  "O",
+                  "H",
+                  "R",
+                  "C",
+                  "I"
+                ],
+                [
+                  "N",
+                  "R",
+                  "B",
+                  "A",
+                  "N",
+                  "A",
+                  "N",
+                  "A",
+                  "S",
+                  "L",
+                  "T",
+                  "O",
+                  "U",
+                  "S",
+                  "A"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. How about you complete these sentences with the words you've found?",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "A) She _____ how to make a _____ pineapple pie.",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "B) Our dad makes an _____ cake every morning for _____ .",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "C) My brother needs to buy _____ peaches and a _____ today.",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "D) How many _____ do you and your _____ eat every week?",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "E) I don't want to _____ a _____ only for us.",
+              "answers": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "KNN",
+    "slogan": "The world is here.",
+    "book_info": "tweens 2",
+    "page_no": "159"
+  }
+}

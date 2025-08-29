@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "book_id": "BOOK 1",
+    "unit_label": "UNIT 3",
+    "page_number": "23",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "STRAIGHT TO THE POINT",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you want to sell your T-shirt?",
+              "answers": [
+                "Yes, I want to sell my T-shirt.",
+                "No, I don't want to sell my T-shirt."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do you buy collectible toys?",
+              "answers": [
+                "Yes, I buy collectible toys.",
+                "No, I don't buy collectible toys."
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you want to sell your pink umbrella?",
+              "answers": [
+                "Yes, _________",
+                "No, _________"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you want to buy wireless headphones?",
+              "answers": [
+                "Yes, _________",
+                "No, _________"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "What do you sell?",
+              "answers": [
+                "_________"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "What do you like to drink?",
+              "answers": [
+                "_________"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "IT'S TIME TO TALK",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "What do you drink?",
+              "answers": [
+                "I drink green tea."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "What do you drink?",
+              "answers": [
+                "_________"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "What do you like to eat?",
+              "answers": [
+                "I like to eat French fries."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "What do you like to eat?",
+              "answers": [
+                "_________"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "What do you want to sell?",
+              "answers": [
+                "I want to sell my jacket."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "What do you want to sell?",
+              "answers": [
+                "_________"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "What do you like to buy?",
+              "answers": [
+                "I like to buy video games."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "What do you like to buy?",
+              "answers": [
+                "_________"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "KNN",
+    "slogan": "The world is here.",
+    "book_info": "BOOK 1",
+    "page_no": "23"
+  }
+}

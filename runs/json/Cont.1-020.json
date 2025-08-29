@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "book_id": "TEENS 01 EARTH",
+    "unit_label": "REVISION 01",
+    "page_number": "20",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "LOOKING BACK IN TIME",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "I ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "We ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "And ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 3,
+              "question": "With ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "You ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "They ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "Or ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 3,
+              "question": "But ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "header",
+              "column": 0,
+              "text": "VERBS"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "To eat ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "To like ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "To have ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 3,
+              "question": "To want ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "To drink ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "To prefer ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "To study ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 3,
+              "question": "To need ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you want to have a funny teacher?",
+              "answers": [
+                "Yes, ____",
+                "No, ____"
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do they study with your friend at home?",
+              "answers": [
+                "Yes, ____",
+                "No, ____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "What do we need to drink for lunch?",
+              "answers": [
+                "____"
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Which do you prefer: cakes or pies?",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "EASY AS PIE",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "word_group",
+              "column": 0,
+              "rows": [
+                [
+                  "In the morning",
+                  "In the afternoon",
+                  "In the evening",
+                  "At night"
+                ]
+              ]
+            },
+            {
+              "type": "word_group",
+              "column": 0,
+              "rows": [
+                [
+                  "Good morning!",
+                  "Good afternoon!",
+                  "Good evening!",
+                  "Good night!"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "KNN IDIOMAS",
+    "slogan": "",
+    "book_info": "TEENS 01 EARTH",
+    "page_no": "20"
+  }
+}

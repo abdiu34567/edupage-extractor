@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "book_id": "TEENS 01 EARTH",
+    "unit_label": "UNIT 01",
+    "page_number": "6",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "BUILDING UP",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you drink juice?",
+              "answers": [
+                "Yes, I drink juice.",
+                "No, I don't drink juice."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do you eat grape jam?",
+              "answers": [
+                "Yes, I eat grape jam.",
+                "No, I don't eat grape jam."
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you drink iced tea?",
+              "answers": [
+                "Yes, ____",
+                "No, ____"
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do you eat scrambled eggs?",
+              "answers": [
+                "Yes, ____",
+                "No, ____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you drink coffee with milk?",
+              "answers": [
+                "____"
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do you eat ham or cheese for breakfast?",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TRYING OUT",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "column": 0,
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Match the correct pair of words to their corresponding image."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "choice",
+              "column": 0,
+              "label": "1",
+              "text": "",
+              "options": [
+                "Sparkling",
+                "Ham"
+              ]
+            },
+            {
+              "type": "choice",
+              "column": 1,
+              "label": "2",
+              "text": "",
+              "options": [
+                "Coconut",
+                "Banana"
+              ]
+            },
+            {
+              "type": "choice",
+              "column": 2,
+              "label": "3",
+              "text": "",
+              "options": [
+                "Grape",
+                "Water"
+              ]
+            },
+            {
+              "type": "choice",
+              "column": 3,
+              "label": "4",
+              "text": "",
+              "options": [
+                "Sandwich",
+                "Yogurt"
+              ]
+            },
+            {
+              "type": "choice",
+              "column": 4,
+              "label": "5",
+              "text": "",
+              "options": [
+                "Juice",
+                "Smoothie"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "column": 0,
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Now, write three sentences with some of these words."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "1. Affirmative",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "2. Negative",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "3. Interrogative",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "book_info": "TEENS 01 EARTH",
+    "page_no": "6"
+  }
+}

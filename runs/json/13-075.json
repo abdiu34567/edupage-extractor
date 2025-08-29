@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "book_id": "unknown",
+    "unit_label": "13",
+    "page_number": "75",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "STRAIGHT TO THE POINT",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you play soccer every weekend?",
+              "answers": [
+                "Yes, I play soccer every weekend.",
+                "No, I don't. I play handball every weekend."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do you hate to play board games?",
+              "answers": [
+                "Yes, we hate board games.",
+                "No, we don't. We love board games."
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Do you want to play the electronic drums?",
+              "answers": [
+                "Yes, ____",
+                "No, ____"
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do they hate to organize volleyball matches?",
+              "answers": [
+                "Yes, ____",
+                "No, ____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "When do they play basketball with their siblings?",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Which do you want to play: the guitar or the keyboard?",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "EASY TO UNDERSTAND",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "header",
+              "column": 0,
+              "text": "Days of the week"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "word_group",
+              "column": 0,
+              "rows": [
+                [
+                  "Sunday",
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "I play soccer with my siblings on Wednesdays.",
+              "answers": [
+                "____"
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "You have to go to the farm with us on Thursday.",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "We hate to go downtown on Sundays.",
+              "answers": [
+                "____"
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "They need to buy a car on Saturday.",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "unknown",
+    "slogan": "unknown",
+    "book_info": "unknown",
+    "page_no": "75"
+  }
+}

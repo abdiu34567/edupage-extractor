@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "book_id": "BOOK_ID_UNKNOWN",
+    "unit_label": "UNIT 19",
+    "page_number": "105",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "STRAIGHT TO THE POINT",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Does your boss call you every weekend?",
+              "answers": [
+                "Yes, he calls me every weekend.",
+                "No, he doesn't call me every weekend."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Does she need to talk to her assistant?",
+              "answers": [
+                "Yes, she needs to talk to her assistant.",
+                "No, she doesn't."
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Does Greg play with his neighbor?",
+              "answers": [
+                "Yes, ____",
+                "No, ____"
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Does your dog play with its toys?",
+              "answers": [
+                "Yes, ____",
+                "No, ____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "What does your family like to cook on Sundays?",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "Where does Jane like to buy new clothes?",
+              "answers": [
+                "____"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "EASY TO UNDERSTAND",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "header",
+              "column": 0,
+              "text": "The possessive adjectives"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "static_pair",
+              "column": 0,
+              "pairs": [
+                {
+                  "key": "I",
+                  "value": "my"
+                },
+                {
+                  "key": "you",
+                  "value": "your"
+                },
+                {
+                  "key": "he",
+                  "value": "his"
+                },
+                {
+                  "key": "she",
+                  "value": "her"
+                },
+                {
+                  "key": "it",
+                  "value": "its"
+                },
+                {
+                  "key": "we",
+                  "value": "our"
+                },
+                {
+                  "key": "they",
+                  "value": "their"
+                }
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Does that chef need to talk to his little kid?",
+              "answers": [
+                "Yes, he needs to talk to his little kid."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do you know her mother?",
+              "answers": [
+                "No, I don't know her mother."
+              ]
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "Do they call our teachers on Tuesdays?",
+              "answers": [
+                "No, they don't call our teachers on Tuesdays."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo_text": "LOGO_TEXT_UNKNOWN",
+    "slogan": "SLOGAN_UNKNOWN",
+    "book_info": "BOOK_INFO_UNKNOWN",
+    "page_no": "105"
+  }
+}

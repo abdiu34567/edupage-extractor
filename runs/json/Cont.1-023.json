@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "book_id": "TEENS 01 EARTH",
+    "unit_label": "01",
+    "page_number": "23",
+    "has_qr_code": false
+  },
+  "sections": [
+    {
+      "title": "CONTENTS REVISION",
+      "content_rows": [
+        {
+          "blocks": [
+            {
+              "type": "header",
+              "column": 0,
+              "text": "3. I need you to write which the missing numbers are:"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "01. One",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "08. ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "15. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "02. Two",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "09. Nine",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "16. Sixteen",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "03. ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "10. Ten",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "17. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "04. Four",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "11. ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "18. Eighteen",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "05. ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "12. Twelve",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "19. Nineteen",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "06. Six",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "13. ____",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 2,
+              "question": "20. Twenty",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "07. Seven",
+              "answers": []
+            },
+            {
+              "type": "qa_item",
+              "column": 1,
+              "question": "14. Fourteen",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "header",
+              "column": 0,
+              "text": "4. Dictation."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "01. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "02. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "03. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "04. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "05. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "06. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "07. ____",
+              "answers": []
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "qa_item",
+              "column": 0,
+              "question": "08. ____",
+              "answers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KNN IDIOMAS",
+      "content_rows": []
+    }
+  ],
+  "footer": {
+    "logo_text": "KNN IDIOMAS",
+    "slogan": "",
+    "book_info": "TEENS 01 EARTH",
+    "page_no": "23"
+  }
+}
