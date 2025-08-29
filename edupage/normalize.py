@@ -1,74 +1,217 @@
 # edupage/normalize.py
 import json
-from typing import Dict, Any
+import copy
+from typing import Dict, Any, List
 from .schemas import EDU_PAGE_SCHEMA, sanitize_schema
 from .atoms import to_atoms
 from .utils.io import dump_json, dump_text
 from google import genai
 from google.genai import types
 from .llm_pool import GeminiKeyPool
-
+from .detectors import run_detectors
 
 PROMPT = """
-You are given OCR atoms from a textbook page: columns of line texts in reading order.
-Normalize them into EduPageJSON v2 per the response schema.
+You are an expert document analyzer. Your task is to analyze the given image and create a structured JSON output that strictly follows the provided schema.
 
-Populate:
-- meta.book_id: bottom or footer label (e.g., "BOOK 1").
-- meta.unit_label: merge split unit tokens near the top (e.g., "UN"+"IT"+"1" → "UNIT 1").
-- meta.page_number: printed page number.
+## Prime Directive ##
+1. Extract **100% of the visible text** on the page — no omissions.
+2. Represent the layout faithfully so the JSON can be rendered on a web/app exactly as it appears.
 
-Sections:
-- Identify major headers as sections (e.g., "STRAIGHT TO THE POINT", "EASY TO UNDERSTAND").
-- subtitle: a smaller heading immediately under a title, otherwise "".
-- Each section uses one region of type "grid" with `columns` = number of content columns.
+## Ignore Non‑Content Headers ##
+- Completely ignore generic form fields at the top of the page such as:
+  "Name:", "Date:", "Day:", "Time:", "Teacher:", or any similar label followed by a blank space/line.
+- These are not part of the learning material and must not appear in any content blocks.
+- Do not include them in `meta`, `title`, or any `sections` output.
 
-Rowing rules (critical):
-- **Do NOT pair content across columns into the same row.** A row represents content from **one column only**.
-  If the page has two columns, emit **two separate rows** (each with a single cell) instead of one row with two cells.
-- If a sentence shows a **standalone underline below it** (a blank line visually on the next line), represent that underline as a **separate following row** with one cell and one span:
-  [{"kind":"blank","text":"BLANK_LINE"}].
-- Only use an inline blank (text + blank + optional trailing text **in the same cell**) when the blank is **inside the sentence line** itself (e.g., “I ____ tea.”).
-  Do **not** put a standalone underline into the same row as its prompt text.
+## Step 1 — Identify Overall Page Structure ##
+- **Meta Data**:
+  - **book_id** = The exact series or book title as printed on the page (commonly found in header, footer, or title areas). 
+    - Must match the printed title text exactly, including capitalization and numbering.
+    - Do **not** infer from headings, task labels, or generic terms (e.g., ignore “Home” from “Homework”).
+    - If multiple candidates appear, choose the one representing the overall book/series identity, not a section or exercise name.
+  - **unit_label** = The unit/module identifier as printed (e.g., "Unit 01", "Module 2"), matching text exactly.
+  - **page_number** = The printed page number in numeric or alphanumeric form.
+  - **has_qr_code** = Boolean; `true` if a QR code is visibly present anywhere on the page, else `false`.
+- **Avoid Duplication**: Don’t repeat meta text in content blocks.
+- **Section Titles**: Most visually prominent text or text above a horizontal line.
+- **Headers**: Full-width subheadings unrelated to meta; always their own full row.
 
-Footer:
-- Fill logo_text if present (e.g., "KNN"), slogan if present, book_info (e.g., "BOOK 1") and page_no.
+## Step 2 — Layout & Row Grouping Rules ##
+- Process content **row by row**, top to bottom.
+- Each `content_rows` entry represents one horizontal band across the page.
+- Each block within that row must include a `column` index:
+  - Number columns sequentially from left to right, starting at 0 for the leftmost column.
+  - Continue numbering (`column: 0`, `column: 1`, `column: 2`, `column: 3`, …) until all visible columns in the row are captured — there is no maximum column count.
+- If multiple blocks appear side by side, place them in the same `content_rows` entry with their respective `column` values.
+- If a block spans the full width or has no partner, it still gets its own `content_rows` entry.
 
-Structure rules:
-- A cell has at least one span; never output empty arrays.
-- Rows do not have to be rectangular; omit cells for columns that have no content for that row.
-- Only output {"kind":"blank","text":"BLANK_LINE"} when the page shows a blank.
+## Step 3 — Block Type Rules ##
+- **list**:
+  - Use when a sequence of items in a section are standalone prompts, questions, or short statements **with no visible answer space, placeholder, or stem**.
+  - This includes conversation starters, discussion prompts, or reading-only lists.
+  - Combine all items that appear in the same column of a section into a single `list` block’s `items` array.
+  - Preserve separate `list` blocks for each column — do NOT merge items from different columns into one block.
+  - Merge vertically when possible (multiple visual rows in the same column) to reduce unnecessary block splits.
+  - Only create multiple `list` blocks when they are clearly separate, unrelated lists in the layout.
+  - Each prompt/question/statement is a string entry in the same `items` array for that block.
+  - This classification takes priority over `qa_item` — only use `qa_item` if there is an actual answer space, placeholder, or expected written response.
 
-Critical:
-* Use atoms.title_candidates to choose titles/subtitles; prefer exact matches.
-* Never drop a section title; if body exists but title is uncertain, choose the nearest candidate.
-* If atoms.row_hint is present and the content is a numbered worksheet, create EXACTLY atoms.row_hint rows of
-  [{"kind":"text","text":"<n>."},{"kind":"blank","text":"BLANK_LINE"}] and no extra rows.
+- **qa_item**:
+  - Use for ANY prompt that expects an answer — including:
+    • Traditional questions  
+    • Slash-style prompts (e.g., "lazy / kid")  
+    • Reporter-style exercises  
+    • Inline fill-in-the-blank sentences (e.g., "I drink _____ . And you?")  
+    • Any line with a visible blank or answer space
+  - The `question` must contain ALL visible text and placeholders (underscores, dashes, empty parentheses, etc.) exactly as they appear, along with any trailing text or punctuation (e.g., ". And you?").
+  - If the question has printed answer(s) below it, include all visible answers in the `answers` array.
+  - If answer lines start with fixed stems like “Yes,” / “No,” / “Maybe,” etc., preserve them exactly, with punctuation, spacing, and placeholders exactly as in the source.
+  - If the line in the exercise shows:
+      • A label or identifier (e.g., "A)")  
+      • Followed by a blank (underscore, empty parenthesis, or space) ending with a question mark ("?")  
+    …then that entire label+placeholder is the `question`, and the text above it (the given sentence) goes into `answers`.
+    Example:
+    ```
+    question: "A _____ ?"
+    answers: ["Of course you should invite Jess and her friends to your party!"]
+    ```
+    - If a question has one or more visible blank lines under it, this rule always takes priority — even if there is also a blank, dash, or placeholder inline in the question text.
+        • Set `answers` to an array with one entry per visible blank line.
+        • Preserve any printed stem text before the blank (e.g., "Yes, ", "No, ").
+        • Always represent the blank itself using a placeholder string of underscores `"____"` (matching the style/length in the source), instead of leaving it as an empty string.
+        Example:
+        Visible lines:
+        Yes, _____
+        No,  _____
+        JSON:
+        "answers": ["Yes, ____", "No, ____"]
 
-Good vs Bad examples:
+    - Only if there is a blank, dash, or placeholder **inline** within the `question` text itself **and** there is **no separate printed blank line below**, set `answers` to an empty array `[]`.
+    Do NOT repeat the inline placeholder in `answers` — `answers` is used only for physically separate blanks/answer spaces below the question.
 
-GOOD (separate rows per column)
-  "rows": [
-    {"cells":[{"spans":[{"kind":"text","text":"Q left col"}]}]},
-    {"cells":[{"spans":[{"kind":"text","text":"Q right col"}]}]}
+- **static_pair**:
+  - Use for key-value pairs connected by arrows.
+  - Can share a row with other block types.
+
+- **header**:
+  - Use for subheadings.
+  - Always placed in its own row.
+
+- **paragraph**:
+  - Use for standard text blocks.
+  - Content goes in `spans`.
+
+- **panel**:
+  - Use only for a bordered, shaded, or clearly boxed **content area** that contains multiple related lines or elements grouped together inside the same visible boundary.
+  - Do NOT use for small standalone decorative elements, icons, or labels that are simply visually separated or have individual shapes behind them.
+  - The key signal is a container that encloses a block of related text or information — not just a background behind one short phrase.
+  - Preserve all visible line breaks and the internal layout exactly as they appear using the `rows` array, with each printed line as one string inside its row.
+  - Maintain the exact order and grouping of all lines inside the panel so the renderer can reconstruct the boxed section faithfully, regardless of the content type.
+
+- **word_group**:
+  - Use for sets of discrete words, short phrases, or even individual characters that are grouped together within each visible row — such as vocabulary banks, character grids, or grouped word/character drills.
+  - Preserve the row structure exactly as printed: each visual row in the source becomes one array element, containing all words or characters from that row in the original left‑to‑right order.
+  - Do not split rows or merge multiple rows; keep the grouping as it appears on the page so that column/spacing relationships within each row are retained.
+
+
+- **definition_list**:
+  - Use for two-column vocab lists.
+  - Include `term`, `term_type`, and `definition`.
+
+- **columnar_pairs**:
+  - Use for grid-style key-value pairs.
+  - Use `columns` array.
+
+- **choice**:
+  - Use for multiple-choice questions.
+  - Include `label`, `text`, and `options`.
+  - The `text` must preserve any visible placeholder (underscores, blanks, or dashes) exactly as it appears in the source.
+  - Do not remove or normalize these placeholders — if the exercise shows “_____” or “—”, include it in the text string in the same position.
+  - Preserve all visible punctuation and spacing in the question text and in each option.
+
+## Step 4 — Missing Data ##
+- All required keys must be present.
+- If a field is visually present but empty (e.g., blank answer line), include an empty string or array.
+- Do not omit keys.
+
+## Example Row Alignment ##
+```json
+{
+  "content_rows": [
+    {
+      "blocks": [
+        {
+          "type": "qa_item",
+          "column": 0,
+          "question": "Can you build a new apartment for your grandparents?",
+          "answers": ["Yes,____", "No,____"]
+        },
+        {
+          "type": "qa_item",
+          "column": 1,
+          "question": "Can you cut my hair after your break time?",
+          "answers": ["Yes,____", "No,____"]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "qa_item",
+          "column": 0,
+          "question": "I drink _____ . And you?",
+          "answers": ["____"]
+        },
+        {
+          "type": "qa_item",
+          "column": 1,
+          "question": "I eat _____ . And you?",
+          "answers": ["____"]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "qa_item",
+          "column": 0,
+          "question": "To ask _____",
+          "answers": []
+        },
+        {
+          "type": "qa_item",
+          "column": 1,
+          "question": "To flunk _____",
+          "answers": []
+        },
+        {
+          "type": "qa_item",
+          "column": 2,
+          "question": "To play _____",
+          "answers": []
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "qa_item",
+          "column": 0,
+          "question": "A) lazy / kid",
+          "answers": ["____"]
+        },
+        {
+          "type": "qa_item",
+          "column": 1,
+          "question": "B) rude / secretary",
+          "answers": ["____"]
+        }
+      ]
+    }
   ]
+}
 
-BAD (paired across columns)  ← avoid
-  "rows": [
-    {"cells":[
-      {"spans":[{"kind":"text","text":"Q left col"}]},
-      {"spans":[{"kind":"text","text":"Q right col"}]}
-    ]}
-  ]
-
-GOOD (standalone underline on next row)
-  {"cells":[{"spans":[{"kind":"text","text":"What do you sell?"}]}]},
-  {"cells":[{"spans":[{"kind":"blank","text":"BLANK_LINE"}]}]}
-
-BAD (putting standalone underline in same row)  ← avoid
-  {"cells":[{"spans":[{"kind":"text","text":"What do you sell?"},{"kind":"blank","text":"BLANK_LINE"}]}]}
-
-Return ONLY JSON matching the response schema.
+Output only valid JSON matching the schema. Do not include any extra text.
 """
 
 
@@ -80,80 +223,49 @@ def _as_pool(api_key_or_pool) -> GeminiKeyPool:
     raise ValueError("No API key or GeminiKeyPool provided")
 
 
-def _is_inline_fill(spans: list[dict]) -> bool:
-    """True when the blank is inside the sentence (text + blank [+ trailing text])."""
-    kinds = [s.get("kind") for s in spans or []]
-    # allow TEXT+BLANK or TEXT+BLANK+TEXT as inline
-    return kinds in (["text", "blank"], ["text", "blank", "text"])
-
-
-def enforce_single_column_rows(doc: dict, strict: bool = True) -> dict:
+def cleanup_block(block: dict) -> dict:
     """
-    1) Never pair content across columns: split any row with >1 cell into separate 1-cell rows (if strict).
-    2) If a cell is 'text + standalone underline' (TEXT+BLANK only), split into two rows:
-       - one row with that TEXT
-       - a following row with a single BLANK cell
-       Keep TEXT+BLANK+TEXT intact (inline fill).
+    Takes a block from the LLM and returns a clean version with only the
+    properties that are valid for its specific type.
     """
-    for sec in doc.get("sections", []) or []:
-        for reg in sec.get("regions", []) or []:
-            if reg.get("type") != "grid":
-                continue
-            new_rows = []
-            for row in reg.get("rows", []) or []:
-                cells = row.get("cells") or []
+    block_type = block.get("type")
 
-                # Step A: split text+standalone underline inside a cell
-                processed_cells: list[dict] = []
-                extra_rows_after: list[dict] = []
-                for cell in cells:
-                    spans = cell.get("spans") or []
-                    if (
-                        len(spans) == 2
-                        and _is_inline_fill(spans)
-                        and spans[1].get("kind") == "blank"
-                    ):
-                        # TEXT + BLANK only -> split into two rows
-                        processed_cells.append({"spans": [spans[0]]})
-                        extra_rows_after.append({"cells": [{"spans": [spans[1]]}]})
-                    else:
-                        processed_cells.append(cell)
+    # Define the valid properties for each block type
+    valid_props_map = {
+        "paragraph": ["type", "column", "spans"],
+        "header": ["type", "column", "spans"],
+        "word_group": ["type", "column", "rows"],
+        "definition_list": ["type", "column", "term", "term_type", "definition"],
+        "static_pair": ["type", "column", "pairs"],
+        "columnar_pairs": ["type", "columns"],
+        "choice": ["type", "label", "column" "text", "options"],
+        "image": ["type", "column", "caption"],
+        "exercise_item": [
+            "type",
+            "column",
+            "label",
+            "prompt_text",
+            "has_question_mark",
+        ],
+        "qa_item": ["type", "column", "question", "answers"],
+        "practice_sentence": ["type", "column", "spans"],
+        "panel": ["type", "spans", "column", "rows"],
+        "list": ["type", "column" "items"],
+    }
 
-                # Step B: if strict or >1 cell, explode to 1-cell rows
-                if strict or len(processed_cells) > 1:
-                    for c in processed_cells:
-                        new_rows.append({"cells": [c]})
-                else:
-                    new_rows.append({"cells": processed_cells})
+    valid_props = valid_props_map.get(block_type)
 
-                # Step C: append the extra blank-only rows created by step A
-                new_rows.extend(extra_rows_after)
+    # If the block type is unknown or has no defined properties, return it as is.
+    if not valid_props:
+        return block
 
-            reg["rows"] = new_rows
-    return doc
+    # Create a new, clean block with only the valid properties
+    clean_block = {}
+    for prop in valid_props:
+        if prop in block:
+            clean_block[prop] = block[prop]
 
-
-def strip_empty_cells_and_rows(doc: dict) -> dict:
-    """Drop empty spans, empty cells, and empty rows; also remove any row-level 'meta'."""
-    for sec in doc.get("sections", []) or []:
-        for reg in sec.get("regions", []) or []:
-            if reg.get("type") != "grid":
-                continue
-            new_rows = []
-            for row in reg.get("rows", []) or []:
-                new_cells = []
-                for cell in row.get("cells", []) or []:
-                    spans = [
-                        s
-                        for s in (cell.get("spans") or [])
-                        if (s.get("kind") != "text" or (s.get("text") or "").strip())
-                    ]
-                    if spans:
-                        new_cells.append({"spans": spans})
-                if new_cells:
-                    new_rows.append({"cells": new_cells})  # no 'meta'
-            reg["rows"] = new_rows
-    return doc
+    return clean_block
 
 
 def normalize_with_gemini(
@@ -161,23 +273,35 @@ def normalize_with_gemini(
 ) -> Dict[str, Any]:
     pool = _as_pool(api_key_or_pool)
 
+    # Get the detected lines to pass as hints
+    detected_lines = run_detectors(
+        image_path,
+        debug_dir,
+    )
+
     atoms = to_atoms(image_path, api_key_or_pool, debug_dir, log)
+    atoms["layout_elements"]["detected_horizontal_lines"] = detected_lines[
+        "horizontal_lines"
+    ]
+    atoms["layout_elements"]["detected_vertical_lines"] = detected_lines[
+        "vertical_lines"
+    ]
     atoms_text = json.dumps(atoms, ensure_ascii=False)
 
+    # Use the FINAL schema for the LLM response
     schema_safe = sanitize_schema(EDU_PAGE_SCHEMA)
     cfg = types.GenerateContentConfig(
         response_mime_type="application/json",
         response_schema=schema_safe,
         temperature=0.0,
-        top_p=0.1,
         top_k=1,
-        candidate_count=1,
+        max_output_tokens=4000,
+        thinking_config=types.ThinkingConfig(thinking_budget=1024),
     )
 
     with open(image_path, "rb") as f:
         image_bytes = f.read()
 
-    dump_text(debug_dir, "prompt.txt", PROMPT)
     dump_text(debug_dir, "atoms_sent.json", atoms_text)
 
     import time
@@ -189,7 +313,7 @@ def normalize_with_gemini(
             model="gemini-2.5-flash",
             contents=[
                 types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"),
-                f"Here are OCR atoms (JSON):\n{atoms_text}\n\n{PROMPT}",
+                f"Here are layout hints (JSON):\n{atoms_text}\n\n{PROMPT}",
             ],
             config=cfg,
         )
@@ -198,18 +322,37 @@ def normalize_with_gemini(
     t_ms = (time.perf_counter() - t0) * 1000
     log.info("gemini: response received in %.1f ms", t_ms)
 
-    raw_text = getattr(resp, "text", None)
-    if raw_text:
-        dump_text(debug_dir, "gemini_raw.txt", raw_text)
+    # --- NEW: SAFETY CHECK BLOCK ---
+    # Check if the response is empty before trying to parse it.
+    if not getattr(resp, "text", None):
+        log.error("Gemini response was empty, likely due to a safety block.")
+        print("--- RAW GEMINI RESPONSE OBJECT ---")
+        # The raw response object contains the reason it was blocked.
+        print(resp)
+        print("---------------------------------")
+        raise ValueError(
+            "Gemini did not return any content. Check the console for the raw response "
+            "object and look for a 'finish_reason' of SAFETY or other errors."
+        )
+    # --- END SAFETY CHECK BLOCK ---
+    try:
+        final_data = resp.parsed if getattr(resp, "parsed", None) else json.loads
+    except json.JSONDecodeError as e:
+        print("JSON parse error:", e)
+        print("Raw text from model:\n", resp.text)
+        raise
 
-    data = resp.parsed if getattr(resp, "parsed", None) else json.loads(resp.text)
-    if not isinstance(data, dict):
+    (resp.text)
+    if not isinstance(final_data, dict):
         raise ValueError("Gemini did not return a JSON object")
-    if "sections" not in data or "meta" not in data or "footer" not in data:
-        raise ValueError("Missing required top-level keys in Gemini response")
 
-    dump_json(debug_dir, "05_normalized_raw", data)
-    data = strip_empty_cells_and_rows(data)
-    data = enforce_single_column_rows(data, strict=True)
-    dump_json(debug_dir, "06_normalized_final", data)
-    return data
+    # if "sections" in final_data:
+    #     for section in final_data["sections"]:
+    #         for column in section.get("content_columns", []):
+    #             if "blocks" in column:
+    #                 # Apply the cleanup function to each block
+    #                 clean_blocks = [cleanup_block(b) for b in column["blocks"]]
+    #                 column["blocks"] = clean_blocks
+
+    dump_json(debug_dir, "06_normalized_final", final_data)
+    return final_data

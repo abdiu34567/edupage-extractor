@@ -1,7 +1,7 @@
 # edupage/schemas.py
 from typing import Any, Dict
 
-# ---- JSON Schemas ----
+
 EDU_PAGE_SCHEMA = {
     "type": "object",
     "properties": {
@@ -11,6 +11,7 @@ EDU_PAGE_SCHEMA = {
                 "book_id": {"type": "string"},
                 "unit_label": {"type": "string"},
                 "page_number": {"type": "string"},
+                "has_qr_code": {"type": "boolean"},
             },
             "required": ["book_id", "unit_label", "page_number"],
         },
@@ -20,65 +21,110 @@ EDU_PAGE_SCHEMA = {
                 "type": "object",
                 "properties": {
                     "title": {"type": "string"},
-                    "subtitle": {"type": "string"},
-                    "regions": {
+                    "content_rows": {
                         "type": "array",
                         "items": {
                             "type": "object",
                             "properties": {
-                                "type": {"type": "string", "enum": ["grid"]},
-                                "columns": {
-                                    "type": "integer",
-                                    "minimum": 1,
-                                    "maximum": 3,
-                                },
-                                "rows": {
+                                "blocks": {
                                     "type": "array",
-                                    "minItems": 1,
                                     "items": {
                                         "type": "object",
                                         "properties": {
-                                            "cells": {
+                                            "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "paragraph",
+                                                    "list",
+                                                    "panel",
+                                                    "definition_list",
+                                                    "header",
+                                                    "word_group",
+                                                    "static_pair",
+                                                    "columnar_pairs",
+                                                    "choice",
+                                                    "qa_item",
+                                                ],
+                                            },
+                                            "column": {"type": "integer", "minimum": 0},
+                                            "question": {"type": "string"},
+                                            "answers": {
                                                 "type": "array",
-                                                "minItems": 1,
-                                                "maxItems": 3,
+                                                "items": {"type": "string"},
+                                            },
+                                            "spans": {
+                                                "type": "array",
                                                 "items": {
                                                     "type": "object",
                                                     "properties": {
-                                                        "spans": {
-                                                            "type": "array",
-                                                            "minItems": 1,
-                                                            "items": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "kind": {
-                                                                        "type": "string",
-                                                                        "enum": [
-                                                                            "text",
-                                                                            "blank",
-                                                                        ],
-                                                                    },
-                                                                    "text": {
-                                                                        "type": "string"
-                                                                    },
-                                                                },
-                                                                "required": ["kind"],
-                                                            },
-                                                        }
+                                                        "kind": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "text",
+                                                            ],
+                                                        },
+                                                        "text": {"type": "string"},
                                                     },
-                                                    "required": ["spans"],
+                                                    "required": ["kind"],
                                                 },
-                                            }
+                                            },
+                                            "rows": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {"type": "string"},
+                                                },
+                                            },
+                                            "pairs": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "key": {"type": "string"},
+                                                        "value": {"type": "string"},
+                                                    },
+                                                    "required": ["key", "value"],
+                                                },
+                                            },
+                                            "columns": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {"type": "string"},
+                                                            "value": {"type": "string"},
+                                                        },
+                                                        "required": ["key", "value"],
+                                                    },
+                                                },
+                                            },
+                                            "term": {"type": "string"},
+                                            "term_type": {"type": "string"},
+                                            "definition": {"type": "string"},
+                                            "label": {"type": "string"},
+                                            "text": {"type": "string"},
+                                            "options": {
+                                                "type": "array",
+                                                "items": {"type": "string"},
+                                            },
+                                            "caption": {"type": "string"},
+                                            "prompt_text": {"type": "string"},
+                                            "items": {
+                                                "type": "array",
+                                                "items": {"type": "string"},
+                                            },
                                         },
-                                        "required": ["cells"],
+                                        "required": ["type"],
                                     },
                                 },
                             },
-                            "required": ["type", "columns", "rows"],
+                            "required": ["blocks"],
                         },
                     },
                 },
-                "required": ["title", "regions"],
+                "required": ["title", "content_rows"],
             },
         },
         "footer": {

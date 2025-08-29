@@ -4,7 +4,7 @@ opencv-python>=4.7
 pillow>=10.0
 
 # OCR
-paddleocr>=2.7
+# paddleocr>=2.7
 
 # ML utils
 scikit-learn>=1.3
